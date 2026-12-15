@@ -1,0 +1,43 @@
+# Maps the hackathon's column names to the names GridSentinel uses inside the code.
+#
+# HOW TO USE: open the Data Guide / data dictionary from the applicant portal and
+# replace the value on the RIGHT of each line with the real column name.
+# Keep the name on the LEFT unchanged. Do not paste any data rows here.
+#
+# The defaults below match the synthetic sample data made by
+# scripts/make_synthetic_data.py, so the project runs before you have the real data.
+
+files:
+  feeder_month: feeder_month.csv     # one row per feeder per month
+  area_month: area_month.csv         # one row per area per month (consumer/billing profile)
+  inspections: inspections.csv       # one row per area per month that had inspections
+
+month_format: "%Y-%m"                # how months are written in the raw files
+
+feeder_month:
+  feeder_id: feeder_id
+  area_id: area_id                   # area / section / sub-division the feeder belongs to
+  month: month
+  input_kwh: input_kwh               # energy sent into the feeder
+  billed_kwh: billed_kwh             # energy billed to consumers on the feeder
+  billed_amount: billed_amount       # Rs billed
+  collected_amount: collected_amount # Rs collected
+
+area_month:
+  area_id: area_id
+  month: month
+  n_consumers: n_consumers
+  share_domestic: share_domestic
+  share_commercial: share_commercial
+  share_agri: share_agri
+  zero_bill_share: zero_bill_share       # share of consumers billed 0 kWh
+  flat_bill_share: flat_bill_share       # share billed same units as last month / estimated
+  avg_kwh_per_consumer: avg_kwh_per_consumer
+  cv_kwh: cv_kwh                         # spread of consumption across consumers
+
+inspections:
+  area_id: area_id
+  month: month
+  n_inspections: n_inspections
+  n_hits: n_hits                         # inspections that found theft / irregularity
+  assessment_amount: assessment_amount   # Rs assessed in that area-month

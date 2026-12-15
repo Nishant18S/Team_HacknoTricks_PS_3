@@ -1,0 +1,40 @@
+# Infrastructure only: MongoDB + Mosquitto MQTT broker.
+#   docker compose up -d
+# The ML service, API and dashboard run on your machine (see README), which is easier to debug.
+# Optional: `docker compose --profile app up -d --build` also runs the ML service and API in containers.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: [mongo-data:/data/db]
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports: ["1883:1883"]          # open on the LAN so the ESP32 can reach it
+    volumes: ["./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+
+  ml:
+    profiles: ["app"]
+    build: ./ml
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./data:/app/data", "./ml/models:/app/ml/models"]
+    environment:
+      GS_DATA_DIR: /app/data
+      GS_MODELS_DIR: /app/ml/models
+
+  api:
+    profiles: ["app"]
+    build: ./server
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on: [mongo, mosquitto, ml]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/gridsentinel
+      ML_URL: http://ml:8000
+      MQTT_URL: mqtt://mosquitto:1883
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      SEED_ON_START: "true"
+
+volumes:
+  mongo-data:

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blocks commits that contain data files or secrets. Enable once with:
+#   git config core.hooksPath .githooks
+bad=$(git diff --cached --name-only | grep -Ei '(^data/|\.csv$|\.parquet$|\.xlsx?$|\.joblib$|(^|/)\.env$|secrets\.h$)')
+if [ -n "$bad" ]; then
+  echo "Commit blocked: these files may contain challenge data or secrets:"
+  echo "$bad"
+  echo "Remove them with: git restore --staged <file>"
+  exit 1
+fi

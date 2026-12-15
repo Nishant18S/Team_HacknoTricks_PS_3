@@ -1,0 +1,25 @@
+# --- challenge data and anything derived from it: NEVER commit ---
+data/*
+!data/README.md
+ml/models/
+*.csv
+*.parquet
+*.xlsx
+*.xls
+*.joblib
+predictions*.csv
+# --- secrets ---
+.env
+**/.env
+iot/GridSentinel_Node/secrets.h
+# --- build / deps ---
+node_modules/
+client/dist/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.pio/
+.vscode/
+.DS_Store
+server/.tmp/
